@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - SocialSphere</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="form-container">
+    <div class="logo">🌐</div>
+    <h2>Create Account</h2>
+    <form id="registerForm">
+      <input type="text" id="username" placeholder="Enter Username" required>
+      <input type="email" id="email" placeholder="Enter Email" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account? <a href="/login-page/login.html">Sign In</a></p>
+  </div>
+
+  <script>
+    // Generate random session ID
+    function generateSessionId() {
+      return 'ss-' + Math.random().toString(36).substr(2, 9) + Date.now();
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      // Create user object
+      const user = {
+        username,
+        email,
+        password,
+        sessionId: generateSessionId()
+      };
+
+      // Save user in localStorage
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("sessionId", user.sessionId);
+
+      alert("Registration successful! Session created.");
+      window.location.href = "home.html"; // redirect to homepage
+    });
+  </script>
+</body>
+</html>

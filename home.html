@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialSphere - Home</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <h1>SocialSphere</h1>
+  <button onclick="logout()" class="logout-btn">Logout</button>
+</div>
+
+<div class="container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="profile-pic" id="profilePic">👤</div>
+      <h3 id="profileName"></h3>
+      <p id="profileBio"></p>
+      <p class="followers-following">Followers: <span id="followersCount">0</span> | Following: <span id="followingCount">0</span></p>
+    </div>
+
+    <div class="sidebar-edit">
+      <h4>Edit Profile</h4>
+      <input type="text" id="editUsername" placeholder="Username">
+      <textarea id="editBio" placeholder="Bio"></textarea>
+      <input type="file" id="editProfilePic" accept="image/*">
+      <button id="saveProfileBtn">Save Profile</button>
+    </div>
+
+    <div class="sidebar-search">
+      <input type="text" id="searchInput" placeholder="Search users...">
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="sidebar-suggestions">
+      <h4>People You May Know</h4>
+      <div id="userSuggestions"></div>
+    </div>
+  </aside>
+
+  <!-- Feed -->
+  <main class="feed">
+    <div class="create-post">
+      <div class="create-header">
+        <div class="profile-pic-small" id="postProfilePic"></div>
+        <span id="postAuthorName"></span>
+      </div>
+      <textarea id="postContent" style="width:1000px;" placeholder="What's on your mind?" maxlength="300"></textarea>
+      <div class="post-image-preview" id="imagePreviewContainer"></div>
+      <input type="file" id="postImage" accept="image/*">
+      <button id="postBtn">Post</button>
+    </div>
+
+    <div id="feedPosts" class="grid-feed"></div>
+  </main>
+</div>
+
+<div id="notificationContainer"></div>
+
+<script src="home.js"></script>
+</body>
+</html>
